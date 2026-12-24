@@ -11,10 +11,12 @@ import (
 )
 
 func createRandomAccount(t *testing.T) Account {
+	user := createDandomUser(t)
+
 	arg := CreateAccountParams{
-		Owner:    util.RandomOwner(),
+		Owner:    user.Username,
 		Balance:  util.RandomMoney(),
-		Currency: Currency(util.RandomCurreny()),
+		Currency: util.RandomCurrency[string](),
 	}
 
 	account, err := testQueries.CreateAccount(context.Background(), arg)

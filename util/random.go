@@ -1,6 +1,7 @@
 package util
 
 import (
+	"fmt"
 	"math/rand"
 	"strings"
 )
@@ -35,8 +36,11 @@ func RandomMoney() int64 {
 	return RandomInt(0, 1000)
 }
 
-func RandomCurreny() string {
-	currencies := []string{"EUR", "USD", "CNY"}
-	n := len(currencies)
-	return currencies[rand.Intn(n)]
+func RandomCurrency[T ~string]() T {
+	currencies := [...]T{EUR, USD, CNY, CAD}
+	return currencies[rand.Intn(len(currencies))]
+}
+
+func RandomEmail() string {
+	return  fmt.Sprintf("%s@email.com", RandomString(6))
 }
