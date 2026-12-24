@@ -7,8 +7,6 @@ import (
 )
 
 var validCurrency validator.Func = func(fl validator.FieldLevel) bool {
-	if currency, ok := fl.Field().Interface().(string); ok {
-		return util.IsSupportedCurrency(string(currency))
-	}
-	return false
+	currency, ok := fl.Field().Interface().(string)
+	return ok && util.IsSupportedCurrency(currency)
 }
