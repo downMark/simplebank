@@ -21,6 +21,8 @@ func NewServer(store db.Store) *Server {
 		v.RegisterValidation("currency", validCurrency)
 	}
 
+	router.POST("/users", server.createUser)
+
 	router.GET("/account/:id", server.getAccount)
 	router.GET("/accounts", server.listAccount)
 	router.POST("/accounts", server.createAccount)

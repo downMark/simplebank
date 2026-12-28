@@ -2,10 +2,12 @@ package api
 
 import (
 	"database/sql"
+	"log"
 	"net/http"
 	db "simplebank/db/sqlc"
 
 	"github.com/gin-gonic/gin"
+	"github.com/lib/pq"
 )
 
 type createAccountRequest struct{
@@ -28,6 +30,23 @@ func (server *Server) createAccount(ctx *gin.Context) {
 
 	account, err := server.store.CreateAccount(ctx, arg)
 	if err != nil {
+		pqErr, ok := err.(*pq.Error); 
+		if ok {
+			log.Println(pqErr.Code.Name())
+			log.Println(pqErr.Message)
+    		log.Println(pqErr.Constraint)
+
+			switch pqErr.Code.Name() {
+			case "unique_violation":
+				if pqErr.Constraint == "owner_currency_key" {
+					ctx.JSON(http.StatusConflict, gin.H{
+						"error": "The user already has an account in this currency.",
+					})
+					return
+				}
+				return
+			}
+		}
 		ctx.JSON(http.StatusInternalServerError, errorResponse(err))
 		return
 	}
