@@ -11,12 +11,11 @@ import (
 	"github.com/go-playground/validator/v10"
 )
 
-
-type transferRequest struct{
-	FromAccountID    int64   `json:"from_account_id" binding:"required,min=1"`
-	ToAccountID    int64   `json:"to_account_id" binding:"required,min=1"`
-	Amount int64 `json:"amount" binding:"required,gt=0"`
-	Currency string `json:"currency" binding:"required,currency"`
+type transferRequest struct {
+	FromAccountID int64  `json:"from_account_id" binding:"required,min=1"`
+	ToAccountID   int64  `json:"to_account_id" binding:"required,min=1"`
+	Amount        int64  `json:"amount" binding:"required,gt=0"`
+	Currency      string `json:"currency" binding:"required,currency"`
 }
 
 func (server *Server) createTransfer(ctx *gin.Context) {
@@ -38,7 +37,6 @@ func (server *Server) createTransfer(ctx *gin.Context) {
 		return
 	}
 
-
 	if !server.validAccount(ctx, req.FromAccountID, req.Currency) {
 		return
 	}
@@ -49,9 +47,9 @@ func (server *Server) createTransfer(ctx *gin.Context) {
 
 	arg := db.TransferTxParams{
 		FromAccountID: req.FromAccountID,
-		ToAccountID: req.ToAccountID,
-		Amount: req.Amount,
-		Currency: req.Currency,
+		ToAccountID:   req.ToAccountID,
+		Amount:        req.Amount,
+		Currency:      req.Currency,
 	}
 
 	result, err := server.store.TransferTx(ctx, arg)
@@ -62,7 +60,6 @@ func (server *Server) createTransfer(ctx *gin.Context) {
 
 	ctx.JSON(http.StatusOK, result)
 }
-
 
 func (server *Server) validAccount(ctx *gin.Context, accountID int64, currency string) bool {
 	account, err := server.store.GetAccount(ctx, accountID)
@@ -81,7 +78,6 @@ func (server *Server) validAccount(ctx *gin.Context, accountID int64, currency s
 		ctx.JSON(http.StatusBadRequest, errorResponse(err))
 		return false
 	}
-
 
 	return true
 }
